@@ -61,7 +61,7 @@ export default defineNuxtConfig({
   },
   nitro: {
     // crawlLinks выключен: все адреса заданы списком, а обход ссылок Nitro падает на URI с некорректным % в ссылках экспорта
-    prerender: { crawlLinks: false, routes: ['/', '/sitemap.xml', '/open', '/close', '/speakers', ...(SALES_OPEN ? ['/sales-open', '/pred', '/predcor', '/predpow'] : []), ...prerenderRoutes], failOnError: false },
+    prerender: { crawlLinks: false, routes: ['/', '/sitemap.xml', '/open', '/close', '/speakers', '/gift-certificate-offer', ...(SALES_OPEN ? ['/sales-open', '/pred', '/predcor', '/predpow'] : []), ...prerenderRoutes], failOnError: false },
     // JSON страниц экспорта — серверные ассеты (лениво, по файлу), см. server/api/tilda/[file].get.ts
     serverAssets: [{ baseName: 'tilda', dir: fileURLToPath(new URL('./app/data/tilda', import.meta.url)) }],  // dir иначе считается от server/
     hooks: {
