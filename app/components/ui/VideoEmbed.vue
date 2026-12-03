@@ -13,7 +13,7 @@ const props = withDefaults(defineProps<{
 const src = computed(() => {
   switch (props.kind) {
     case 'kinescope': return `https://kinescope.io/embed/${props.id}${props.autoplay ? '?autoplay=1' : ''}`
-    case 'youtube': return `https://www.youtube-nocookie.com/embed/${props.id}?rel=0${props.autoplay ? '&autoplay=1' : ''}`
+    case 'youtube': return `https://www.youtube.com/embed/${props.id}?rel=0${props.autoplay ? '&autoplay=1' : ''}`
     case 'vimeo': return `https://player.vimeo.com/video/${props.id}${props.autoplay ? '?autoplay=1' : ''}`
     case 'gdrive': return `https://drive.google.com/file/d/${props.id}/preview`
   }

@@ -200,12 +200,13 @@ function initLazyVideo(el: HTMLElement) {
   el.querySelectorAll<HTMLElement>('.t-video-lazyload[data-videolazy-id]').forEach((v) => {
     if (v.querySelector('iframe')) return
     const id = v.getAttribute('data-videolazy-id') || '', type = v.getAttribute('data-videolazy-type') || 'youtube'
-    const src = type === 'kinescope' ? `https://kinescope.io/embed/${id}` : type === 'vimeo' ? `https://player.vimeo.com/video/${id}` : `https://www.youtube-nocookie.com/embed/${id}?rel=0`
+    const src = type === 'kinescope' ? `https://kinescope.io/embed/${id}` : type === 'vimeo' ? `https://player.vimeo.com/video/${id}` : `https://www.youtube.com/embed/${id}?rel=0`
     const f = document.createElement('iframe')
     f.src = src; f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write'; f.setAttribute('allowfullscreen', ''); f.setAttribute('frameborder', '0'); f.title = 'Видео'
     const h = v.getAttribute('data-videolazy-height') || '540px'
     f.style.cssText = `display:block;width:100%;height:${h};max-height:56.25vw;border:0;background:#000`
     v.appendChild(f)
+    v.style.height = 'auto'
   })
 }
 /** галерея «в ряд» T979 (justified): порт t979_getImageWidths/divideRows/fitItemsByWidth/updateItems — ряды картинок
